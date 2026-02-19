@@ -1,5 +1,6 @@
 package com.quilter.bookapplication.data.di
 
+import com.quilter.bookapplication.BuildConfig
 import com.quilter.bookapplication.data.service.OpenLibraryApi
 import dagger.Module
 import dagger.Provides
@@ -14,7 +15,6 @@ import retrofit2.adapter.rxjava3.RxJava3CallAdapterFactory
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
-import kotlin.apply
 import kotlin.jvm.java
 
 @Module
@@ -31,7 +31,10 @@ class ServiceModule {
 
         val okHttpClient = OkHttpClient.Builder()
             .addInterceptor(HttpLoggingInterceptor().apply {
-                level = HttpLoggingInterceptor.Level.BODY
+                level = if (BuildConfig.DEBUG)
+                    HttpLoggingInterceptor.Level.BODY
+                else
+                    HttpLoggingInterceptor.Level.NONE
             })
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
@@ -49,5 +52,5 @@ class ServiceModule {
     @Singleton
     fun provideOpenLibraryService(retrofit: Retrofit): OpenLibraryApi =
         retrofit.create(OpenLibraryApi::class.java)
-    
+
 }
