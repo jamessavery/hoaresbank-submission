@@ -10,3 +10,8 @@
 - For testing I've ensured to cover the basics pertaining to the base of the testing pyramid.
 - But to add some bells & whistles for this submission, I've added an integration test in the form of OpenLibraryApiTest which verifies the entire network stack (Retrofit, OkHttp, Serialization) using MockWebServer.
 - I believe my included tests deliver High RoI by targeting critical failure points; while avoiding brittle, high-maintenance UI tests.
+
+### Security
+- I've also added some basic security tweaks, but this is more of a subject we'll discuss in person.
+- Since the API is public, there are no API keys to secure. 
+- However, in production, I would implement SSL Pinning to prevent MitM attacks, and Proguard rules to ensure Prod builds survive minification.
