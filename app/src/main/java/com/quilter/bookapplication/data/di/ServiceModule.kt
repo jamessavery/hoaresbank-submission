@@ -1,12 +1,12 @@
 package com.quilter.bookapplication.data.di
 
 import com.quilter.bookapplication.BuildConfig
+import com.quilter.bookapplication.data.service.NetworkConfig
 import com.quilter.bookapplication.data.service.OpenLibraryApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -24,11 +24,6 @@ class ServiceModule {
     @Provides
     @Singleton
     fun provideRetrofit(): Retrofit {
-        val jsonConfig = Json {
-            ignoreUnknownKeys = true
-            isLenient = true
-        }
-
         val okHttpClient = OkHttpClient.Builder()
             .addInterceptor(HttpLoggingInterceptor().apply {
                 level = if (BuildConfig.DEBUG)
@@ -43,7 +38,7 @@ class ServiceModule {
         return Retrofit.Builder()
             .baseUrl(OpenLibraryApi.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(jsonConfig.asConverterFactory("application/json".toMediaType()))
+            .addConverterFactory(NetworkConfig.json.asConverterFactory("application/json".toMediaType()))
             .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
             .build()
     }
